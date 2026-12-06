@@ -1,0 +1,10 @@
+---
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: gateway-api-crd
+  namespace: kube-system
+spec:
+  # Remove this override after upgrading to a release that fixes k3s-io/k3s#15097.
+  forceConflicts: false
+  failurePolicy: retry
